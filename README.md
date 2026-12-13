@@ -9,10 +9,10 @@ Upstream source: [DietrichGebert/ponytail](https://github.com/DietrichGebert/pon
 (MIT). This is an unofficial port, not affiliated with upstream.
 
 Beta. Host adapter and packaged-plugin tests pass on Windows with DSH 0.2.1-rc.3
-and rc.5; macOS Desktop UI is not yet verified.
+and 0.3.0-rc.1; macOS Desktop UI is not yet verified.
 
-Compatibility peers allow DSH `>=0.2.1-rc.3` and `<0.3.0`. CI checks the current
-latest, alpha, and rc.3 daily, and future prereleases can still break APIs.
+Compatibility peers allow DSH `>=0.2.1-rc.3` and `<0.4.0-0`. CI checks rc.3,
+latest, alpha, and next daily, and future prereleases can still break APIs.
 
 ## Install
 
@@ -20,7 +20,7 @@ latest, alpha, and rc.3 daily, and future prereleases can still break APIs.
 
 On a DSH version whose Plugins sidebar offers **Add plugin** (supported Desktop
 versions): open **Plugins**, choose **Add plugin**, enter
-`@kb1slnlabs/dsh-ponytail@5.3.3-dsh.6`, then review/install and enable it when
+`@kb1slnlabs/dsh-ponytail@5.3.3-dsh.7`, then review/install and enable it when
 prompted. Fully quit DSH and reopen it, and create a new conversation.
 
 If you want a different default intensity, select `ultra` in the Ponytail settings;
@@ -57,7 +57,7 @@ Append `#<commit>` to pin a version.
 **Option 3 — Release tarball.** Download the packaged file and install it:
 
 ```powershell
-# https://github.com/KB1SLN-Labs/dsh-ponytail/releases/download/v5.3.3-dsh.6/kb1slnlabs-dsh-ponytail.tgz
+# https://github.com/KB1SLN-Labs/dsh-ponytail/releases/download/v5.3.3-dsh.7/kb1slnlabs-dsh-ponytail.tgz
 dsh plugin --profile web add file:./kb1slnlabs-dsh-ponytail.tgz
 ```
 
@@ -70,7 +70,7 @@ JavaScript, so `npm pack` needs no `npm install` first.
 **Option 4 — npm (recommended).** Installs the published package:
 
 ```powershell
-dsh plugin --profile web add @kb1slnlabs/dsh-ponytail@5.3.3-dsh.6
+dsh plugin --profile web add @kb1slnlabs/dsh-ponytail@5.3.3-dsh.7
 ```
 
 The example pins the release so an install does not pick up stale cached `latest` metadata.
@@ -83,13 +83,13 @@ reserved `desktop` profile; the bundled one works. Use the bundled CLI with the
 
 ```powershell
 $dshDesktop = Join-Path $env:LOCALAPPDATA 'Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd'
-& $dshDesktop plugin --profile desktop add @kb1slnlabs/dsh-ponytail@5.3.3-dsh.6
+& $dshDesktop plugin --profile desktop add @kb1slnlabs/dsh-ponytail@5.3.3-dsh.7
 ```
 
 On macOS the Desktop app's bundled CLI lives inside the application bundle:
 
 ```bash
-"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add @kb1slnlabs/dsh-ponytail@5.3.3-dsh.6
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add @kb1slnlabs/dsh-ponytail@5.3.3-dsh.7
 ```
 
 The bundled CLI supports the same alternate sources shown above — `github:`, a
@@ -164,7 +164,7 @@ package install:
 
 ```powershell
 $env:DSH_ROOT = '<abs path to the @deepseek-ai/dsh package dir>'
-npm test        # node --test "test/*.test.mjs" — 64 checks, no model calls
+npm test        # node --test "test/*.test.mjs" — 73 checks, no model calls
 ```
 
 See [validation scope](docs/REFERENCE.md#validation-scope) for what has and has not been

@@ -257,7 +257,8 @@ test('route inside apply(): reads the REAL ModeStore + volatile config; no write
   // the real services, exactly like the adapter fixture. Do not weaken `inject`.
   const SystemPrompt = (await import(pathToFileURL(path.join(hostModules, '@deepseek-ai', 'dsh-system-prompt', 'lib', 'index.js')).href)).default
   const SkillRegistry = (await import(pathToFileURL(path.join(hostModules, '@deepseek-ai', 'dsh-skill', 'lib', 'index.js')).href)).default
-  new SystemPrompt(ctx, {})
+  const { createVolatile } = await import(pathToFileURL(path.join(hostModules, '@deepseek-ai', 'cosmokit', 'lib', 'index.js')).href)
+  new SystemPrompt(ctx, { personaPrefix: createVolatile(''), personaSuffix: createVolatile('') })
   new SkillRegistry(ctx)
   const { HostConnectionService } = await import(pathToFileURL(path.join(hostModules, '@deepseek-ai', 'dsh-client-connection', 'lib', 'index.js')).href)
   const host = new HostConnectionService(ctx, ['localhost'], {})

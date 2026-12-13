@@ -91,11 +91,13 @@ try {
   const SystemPrompt = (await import(u('@deepseek-ai/dsh-system-prompt/lib/index.js'))).default
   const SkillRegistry = (await import(u('@deepseek-ai/dsh-skill/lib/index.js'))).default
   const CommandRuntime = (await import(u('@deepseek-ai/dsh-commands/lib/index.js'))).default
+  // dsh-system-prompt >= 0.3 requires personaPrefix/personaSuffix volatile refs; a bare {} crashes assemble().
+  const { createVolatile } = await import(u('@deepseek-ai/cosmokit/lib/index.js'))
 
   // 4. Headless mount through the REAL Loader: bare-name entry, no commands service.
   const ctx = new Context()
   ctx.baseUrl = pathToFileURL(profileDir).href + '/'
-  new SystemPrompt(ctx, {})
+  new SystemPrompt(ctx, { personaPrefix: createVolatile(''), personaSuffix: createVolatile('') })
   new SkillRegistry(ctx)
   await ctx.plugin(Loader)
   const entryId = await ctx.loader.create({ id: 'ponytail', name: '@kb1slnlabs/dsh-ponytail', config: { defaultMode: 'ultra' } })

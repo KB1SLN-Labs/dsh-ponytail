@@ -14,20 +14,20 @@ if (!fs.existsSync(appBootPath)) throw new Error(`host dsh-app-boot module not f
 const { evaluatePluginCompatibility } = await import(pathToFileURL(appBootPath).href)
 
 const manifest = JSON.parse(fs.readFileSync(path.join(here, '..', 'package.json'), 'utf8'))
-const RANGE = '>=0.2.1-rc.3 <0.3.0'
+const RANGE = '>=0.2.1-rc.3 <0.4.0-0'
 const PEERS = ['@deepseek-ai/dsh-commands', '@deepseek-ai/dsh-llm', '@deepseek-ai/dsh-skill', '@deepseek-ai/dsh-system-prompt']
 
 test('root manifest keeps the supported peer range', () => {
   for (const name of PEERS) assert.equal(manifest.peerDependencies[name], RANGE, `${name} must stay on the supported range`)
 })
 
-for (const version of ['0.2.1-rc.3', '0.2.1-rc.5', '0.2.1-rc.6', '0.2.2-alpha.2']) {
+for (const version of ['0.2.1-rc.3', '0.2.1-rc.5', '0.2.1-rc.6', '0.2.2-alpha.2', '0.3.0-rc.1', '0.3.0']) {
   test(`host accepts dsh ${version}`, () => {
     assert.equal(evaluatePluginCompatibility(manifest, {}, version), undefined)
   })
 }
 
-for (const version of ['0.2.1-rc.2', '0.3.0']) {
+for (const version of ['0.2.1-rc.2', '0.4.0']) {
   test(`host reports an issue for dsh ${version}`, () => {
     const issue = evaluatePluginCompatibility(manifest, {}, version)
     assert.ok(issue, `${version} is outside ${RANGE}`)

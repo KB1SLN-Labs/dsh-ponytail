@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        dsh-version: ['0.2.1-rc.3', latest, alpha]
+        dsh-version: ['0.2.1-rc.3', latest, alpha, next]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +49,6 @@ jobs:
         env:
           DSH_HOME: ${{ runner.temp }}/dsh-clean-install
         run: |
-          node "$DSH_ROOT/node_modules/@deepseek-ai/dsh/lib/bin.js" plugin --profile web add @kb1slnlabs/dsh-ponytail@5.3.3-dsh.6
+          node "$DSH_ROOT/node_modules/@deepseek-ai/dsh/lib/bin.js" plugin --profile web add @kb1slnlabs/dsh-ponytail@5.3.3-dsh.7
           node "$DSH_ROOT/node_modules/@deepseek-ai/dsh/lib/bin.js" plugin --profile web add https://github.com/KB1SLN-Labs/dsh-linear/releases/download/v0.2.5/kb1slnlabs-dsh-linear.tgz
           pnpm --dir "$DSH_HOME/profiles/web" peers check

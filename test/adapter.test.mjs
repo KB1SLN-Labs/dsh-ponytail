@@ -63,6 +63,8 @@ const { Context } = await import(pathToFileURL(path.join(hostModules, '@deepseek
 const SystemPrompt = (await import(pathToFileURL(path.join(hostModules, '@deepseek-ai/dsh-system-prompt/lib/index.js')).href)).default
 const SkillRegistry = (await import(pathToFileURL(path.join(hostModules, '@deepseek-ai/dsh-skill/lib/index.js')).href)).default
 const CommandRuntime = (await import(pathToFileURL(path.join(hostModules, '@deepseek-ai/dsh-commands/lib/index.js')).href)).default
+// dsh-system-prompt >= 0.3 calls config.personaPrefix/personaSuffix.get() unguarded; a bare {} config crashes assemble().
+const { createVolatile } = await import(pathToFileURL(path.join(hostModules, '@deepseek-ai/cosmokit/lib/index.js')).href)
 
 // Upstream config isolation: point XDG_CONFIG_HOME at a temp dir under an
 // explicit test work root (never the user's real one). The path is verified to
@@ -79,7 +81,7 @@ delete process.env.PONYTAIL_DEFAULT_MODE
 
 function makeCtx() {
   const ctx = new Context()
-  new SystemPrompt(ctx, {})
+  new SystemPrompt(ctx, { personaPrefix: createVolatile(''), personaSuffix: createVolatile('') })
   new SkillRegistry(ctx)
   return ctx
 }
