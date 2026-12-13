@@ -50,5 +50,5 @@ jobs:
           DSH_HOME: ${{ runner.temp }}/dsh-clean-install
         run: |
           node "$DSH_ROOT/node_modules/@deepseek-ai/dsh/lib/bin.js" plugin --profile web add @kb1slnlabs/dsh-ponytail@5.3.3-dsh.7
-          node "$DSH_ROOT/node_modules/@deepseek-ai/dsh/lib/bin.js" plugin --profile web add https://github.com/KB1SLN-Labs/dsh-linear/releases/download/v0.2.5/kb1slnlabs-dsh-linear.tgz
+          node "$DSH_ROOT/node_modules/@deepseek-ai/dsh/lib/bin.js" plugin --profile web add https://github.com/KB1SLN-Labs/dsh-linear/releases/download/v0.3.0/kb1slnlabs-dsh-linear.tgz
           pnpm --dir "$DSH_HOME/profiles/web" peers check
