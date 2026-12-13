@@ -1,6 +1,6 @@
 {
   "name": "@kb1slnlabs/dsh-ponytail",
-  "version": "5.3.3-dsh.7",
+  "version": "5.3.3-dsh.8",
   "description": "Ponytail 5.3.3 lazy senior dev mode for DeepSeek Harness: always-on minimal-code ruleset, per-session intensity switching, and the six upstream review/audit/debt/gain/help skills",
   "keywords": [
     "deepseek", "deepseek-harness", "dsh", "dsh-plugin", "ponytail",

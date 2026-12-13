@@ -74,10 +74,10 @@ Either way, if you use the tarball form, **put the `.tgz` in a stable folder fir
 installing and restart it after**.
 
 - npm (recommended): `@kb1slnlabs/dsh-ponytail`, optionally pinned as
-  `@kb1slnlabs/dsh-ponytail@5.3.3-dsh.7`. A bare package name resolves to this version,
+  `@kb1slnlabs/dsh-ponytail@5.3.3-dsh.8`. A bare package name resolves to this version,
   because the install publishes it with the `latest` dist-tag explicitly set.
 - GitHub prerelease tarball (version-pinned URL — a "latest" link skips prereleases):
-  <https://github.com/KB1SLN-Labs/dsh-ponytail/releases/download/v5.3.3-dsh.7/kb1slnlabs-dsh-ponytail.tgz>
+  <https://github.com/KB1SLN-Labs/dsh-ponytail/releases/download/v5.3.3-dsh.8/kb1slnlabs-dsh-ponytail.tgz>
   The asset basename is fixed at `kb1slnlabs-dsh-ponytail.tgz`.
 - GitHub source tree: `github:KB1SLN-Labs/dsh-ponytail`, append `#<commit>` to pin.
 - Local checkout (development): `link:<path to checkout>`.
@@ -88,7 +88,7 @@ To build the same tarball from source instead of downloading it — plain JavaSc
 ```powershell
 git clone https://github.com/KB1SLN-Labs/dsh-ponytail.git
 cd dsh-ponytail
-npm pack --pack-destination ..     # produces ../kb1slnlabs-dsh-ponytail-5.3.3-dsh.7.tgz
+npm pack --pack-destination ..     # produces ../kb1slnlabs-dsh-ponytail-5.3.3-dsh.8.tgz
 ```
 
 Use a stable output location for `--pack-destination` — the folder you install the
